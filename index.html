@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="siteTitle">GOLDEN TOUCH | مجوهرات وإكسسوارات فاخرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4af37;--gold2:#f5d76e;--black:#0a0a0a;--dark:#141414;--card:#1c1c1c;--white:#fff;--muted:#aaa}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:var(--black);color:var(--white)}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.95);backdrop-filter:blur(10px);border-bottom:1px solid #2a2a2a;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:2px}
+.topBtns{display:flex;gap:8px}
+.btn{background:var(--gold);color:#000;border:0;padding:10px 16px;border-radius:30px;font-weight:900;cursor:pointer}
+.btn2{background:#222;color:#fff;border:1px solid #333;padding:10px 14px;border-radius:30px;cursor:pointer;font-weight:700}
+.hero{padding:38px 16px 20px;text-align:center;background:radial-gradient(circle at 50% 0%, #2a2100 0%, #0a0a0a 60%)}
+.hero h1{font-family:'Amiri',serif;font-size:38px;line-height:1.2}
+.hero h1 b{color:var(--gold)}
+.hero p{color:var(--muted);margin:12px auto;max-width:520px}
+.hero .badge{display:inline-block;background:#1e1e1e;border:1px solid var(--gold);color:var(--gold2);padding:6px 14px;border-radius:20px;font-size:13px;margin-bottom:14px}
+.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px}
+.cat{padding:8px 16px;border-radius:20px;background:#1c1c1c;border:1px solid #333;cursor:pointer;font-size:14px}
+.cat.active{background:var(--gold);color:#000;border-color:var(--gold);font-weight:900}
+.search{max-width:600px;margin:0 auto;padding:0 16px}
+.search input{width:100%;padding:13px 16px;border-radius:30px;border:1px solid #333;background:#1a1a1a;color:#fff;outline:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:16px;max-width:1100px;margin:auto}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:52px}}
+.card{background:var(--card);border:1px solid #2a2a2a;border-radius:20px;overflow:hidden;position:relative}
+.card img{width:100%;height:210px;object-fit:cover;display:block}
+.card .new{position:absolute;top:10px;right:10px;background:var(--gold);color:#000;font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px}
+.card-body{padding:13px}
+.card-body h3{font-size:16px;min-height:44px}
+.card-body .c{color:var(--muted);font-size:12px}
+.price{margin:10px 0;display:flex;gap:8px;align-items:center}
+.price b{color:var(--gold);font-size:18px}
+.price s{color:#777;font-size:13px}
+.add{width:100%;background:var(--gold);border:0;padding:11px;border-radius:12px;font-weight:900;cursor:pointer}
+.features{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:10px 16px 22px;text-align:center}
+.f{background:#151515;border:1px solid #222;padding:12px;border-radius:14px;flex:1;min-width:140px;max-width:250px;font-size:13px}
+.f b{display:block;color:var(--gold)}
+footer{padding:20px;text-align:center;color:#888;font-size:13px;border-top:1px solid #222}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(380px,92%);background:#111;z-index:100;transform:translateX(-110%);transition:.3s;padding:16px;overflow:auto;border-right:1px solid #333}
+.drawer.open{transform:none}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:90}
+.overlay.show{display:block}
+.cartItem{display:flex;gap:10px;background:#1c1c1c;padding:10px;border-radius:14px;margin:10px 0;align-items:center}
+.cartItem img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.qty{display:flex;gap:6px;align-items:center;margin-top:6px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid #444;background:#222;color:#fff;cursor:pointer}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #333;background:#1c1c1c;color:#fff;margin:6px 0;outline:none}
+label{font-size:13px;color:#ccc}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.show{display:flex}
+.box{background:#161616;border:1px solid #333;border-radius:18px;padding:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
+.adminRow{display:flex;gap:8px;align-items:center;background:#1e1e1e;padding:8px;border-radius:12px;margin:8px 0}
+.adminRow img{width:50px;height:50px;object-fit:cover;border-radius:8px}
+.small{font-size:12px;color:#999}
+.colorRow{display:flex;gap:10px}
+.colorRow input[type=color]{height:44px;padding:4px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo"><span id="logoText">GOLDEN TOUCH</span> <span>✨</span><small id="logoSub">مجوهرات • إكسسوارات • فخامة</small></div>
+<div class="topBtns">
+<button class="btn2" onclick="openAdmin()">⚙️ لوحة المسؤول</button>
+<button class="btn" onclick="openCart()">🛒 السلة (<span id="cartCount">0</span>)</button>
+</div>
+</header>
+
+<div class="hero">
+<div class="badge">✦ توصيل سريع • جودة مضمونة • الدفع عند الاستلام ✦</div>
+<h1 id="heroTitle">تألقي بـ <b>لمسة ذهبية</b><br>تجعلكِ مميزة</h1>
+<p id="heroDesc">أرقى المجوهرات والإكسسوارات المختارة بعناية، بتصميم فاخر وأسعار في المتناول. اطلبي الآن عبر واتساب.</p>
+<button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تسوّقي الآن ↓</button>
+</div>
+
+<div class="cats" id="cats"></div>
+<div class="search"><input id="searchInput" placeholder="🔍 ابحثي عن منتج... مثال: قلادة، خاتم، ساعة" oninput="render()"></div>
+
+<div class="grid" id="products"></div>
+
+<div class="features">
+<div class="f"><b>🚚 توصيل سريع</b>لجميع المدن</div>
+<div class="f"><b>💎 جودة فاخرة</b>مجوهرات مختارة بعناية</div>
+<div class="f"><b>💬 طلب عبر واتساب</b>سهل ودون تعقيد</div>
+</div>
+
+<footer id="footerText">GOLDEN TOUCH © 2026 - جميع الحقوق محفوظة | صُنع بحب في المغرب 🇲🇦</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="cartDrawer">
+<h2>🛒 سلة التسوق</h2>
+<div id="cartItems"></div>
+<div id="cartTotal" style="font-weight:900;font-size:18px;margin:12px 0"></div>
+<label>الاسم الكامل</label><input id="custName" placeholder="مثال: مريم">
+<label>المدينة</label><input id="custCity" placeholder="مثال: الدار البيضاء">
+<label>العنوان</label><input id="custAddr" placeholder="الحي، الشارع، رقم المنزل">
+<button class="btn" style="width:100%;background:#25D366" onclick="orderWhatsApp()">📲 تأكيد الطلب عبر واتساب</button>
+<button class="btn2" style="width:100%;margin-top:8px" onclick="closeCart()">متابعة التسوق</button>
+</div>
+
+<div class="modal" id="loginModal"><div class="box">
+<h2>🔐 دخول المسؤول</h2>
+<p class="small">كلمة السر الافتراضية هي: 1234</p>
+<input type="password" id="adminPassInput" placeholder="كلمة السر">
+<button class="btn" style="width:100%" onclick="checkAdmin()">دخول</button>
+<button class="btn2" style="width:100%;margin-top:8px" onclick="closeModal('loginModal')">إلغاء</button>
+</div></div>
+
+<div class="modal" id="adminModal"><div class="box">
+<h2>⚙️ لوحة تحكم المسؤول</h2>
+<h3 style="margin-top:14px;color:var(--gold)">🎨 تغيير التصميم</h3>
+<label>اسم المتجر</label><input id="setName">
+<label>عنوان المتجر الرئيسي</label><input id="setHero">
+<label>وصف المتجر</label><textarea id="setDesc"></textarea>
+<div class="colorRow"><div style="flex:1"><label>اللون الذهبي</label><input type="color" id="setGold"></div><div style="flex:1"><label>لون الخلفية</label><input type="color" id="setBg"></div></div>
+<h3 style="margin-top:14px;color:var(--gold)">📲 واتساب وكلمة السر</h3>
+<label>رقم واتساب (مثال 212723948241)</label><input id="setWa">
+<label>كلمة سر جديدة</label><input id="setPass" placeholder="اتركها فارغة إذا لم ترغب في التغيير">
+<button class="btn" style="width:100%;margin-top:10px" onclick="saveSettings()">💾 حفظ تغييرات التصميم والواتساب</button>
+<h3 style="margin-top:18px;color:var(--gold)">➕ إضافة منتج جديد</h3>
+<label>اسم المنتج</label><input id="newName">
+<label>التصنيف</label><select id="newCat"><option>مجوهرات</option><option>ساعات</option><option>حقائب</option><option>نظارات</option><option>إكسسوارات</option></select>
+<label>السعر (درهم)</label><input type="number" id="newPrice" value="99">
+<label>السعر القديم (اختياري)</label><input type="number" id="newOld" value="149">
+<label>رابط صورة المنتج</label><input id="newImg" placeholder="ضع رابط صورة من Google">
+<button class="btn" style="width:100%" onclick="addProduct()">➕ إضافة المنتج</button>
+<h3 style="margin-top:18px;color:var(--gold)">📦 المنتجات الحالية - تعديل / حذف</h3>
+<div id="adminList"></div>
+<button class="btn2" style="width:100%;margin-top:12px" onclick="closeModal('adminModal')">الخروج من لوحة المسؤول</button>
+</div></div>
+
+<script>
+let DEFAULT_PRODUCTS=[
+{id:1,name:"قلادة ذهبية فاخرة - لمسة ملكية",cat:"مجوهرات",price:149,old:249,img:"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600"},
+{id:2,name:"أقراط لؤلؤ فاخرة",cat:"مجوهرات",price:99,old:179,img:"https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600"},
+{id:3,name:"خاتم ذهبي أنيق",cat:"مجوهرات",price:89,old:139,img:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600"},
+{id:4,name:"ساعة نسائية فاخرة ذهبية",cat:"ساعات",price:299,old:449,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+{id:5,name:"سوار ذهبي راقٍ",cat:"مجوهرات",price:79,old:129,img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600"},
+{id:6,name:"حقيبة يد فاخرة",cat:"حقائب",price:249,old:399,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"},
+{id:7,name:"نظارات شمسية فاخرة",cat:"نظارات",price:129,old:199,img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600"},
+{id:8,name:"طقم مجوهرات كامل - للعروس",cat:"مجوهرات",price:349,old:599,img:"https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=600"}
+];
+let products=JSON.parse(localStorage.getItem('gt_products')||'null')||DEFAULT_PRODUCTS;
+let settings=JSON.parse(localStorage.getItem('gt_settings')||'null')||{name:"GOLDEN TOUCH",hero:"تألقي بـ لمسة ذهبية",desc:"أرقى المجوهرات والإكسسوارات المختارة بعناية، بتصميم فاخر وأسعار في المتناول. اطلبي الآن عبر واتساب.",gold:"#d4af37",bg:"#0a0a0a",wa:"212723948241",pass:"1234"};
+let cart=JSON.parse(localStorage.getItem('gt_cart')||'[]');
+let activeCat="الكل";
+function applySettings(){
+ document.documentElement.style.setProperty('--gold',settings.gold);
+ document.documentElement.style.setProperty('--black',settings.bg);
+ document.body.style.background=settings.bg;
+ document.getElementById('logoText').textContent=settings.name;
+ document.getElementById('heroTitle').innerHTML=settings.hero;
+ document.getElementById('heroDesc').textContent=settings.desc;
+ document.getElementById('siteTitle').textContent=settings.name+" | مجوهرات وإكسسوارات فاخرة";
+}
+function renderCats(){
+ let cats=["الكل",...new Set(products.map(p=>p.cat))];
+ document.getElementById('cats').innerHTML=cats.map(c=>`<div class="cat ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</div>`).join('');
+}
+function setCat(c){activeCat=c;render();}
+function render(){
+ renderCats();
+ let q=(document.getElementById('searchInput').value||"").toLowerCase();
+ let list=products.filter(p=>(activeCat==="الكل"||p.cat===activeCat)&&p.name.toLowerCase().includes(q));
+ document.getElementById('products').innerHTML=list.map(p=>`
+ <div class="card"><span class="new">جديد ✨</span><img src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600'">
+ <div class="card-body"><h3>${p.name}</h3><div class="c">${p.cat} • توصيل سريع</div>
+ <div class="price"><b>${p.price} درهم</b> <s>${p.old} درهم</s></div>
+ <button class="add" onclick="addToCart(${p.id})">🛒 أضف إلى السلة</button></div></div>`).join('')||'<p style="grid-column:1/-1;text-align:center;padding:20px">لا يوجد منتج بهذا الاسم</p>';
+ updateCartUI();
+}
+function addToCart(id){
+ let f=cart.find(x=>x.id===id);
+ if(f)f.qty++; else cart.push({id,qty:1});
+ localStorage.setItem('gt_cart',JSON.stringify(cart)); updateCartUI(); openCart();
+}
+function updateCartUI(){
+ document.getElementById('cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0);
+ let html=""; let total=0;
+ cart.forEach(item=>{
+  let p=products.find(x=>x.id===item.id); if(!p)return;
+  total+=p.price*item.qty;
+  html+=`<div class="cartItem"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><div>${p.price} درهم</div><div class="qty"><button onclick="changeQty(${item.id},-1)">-</button><b>${item.qty}</b><button onclick="changeQty(${item.id},1)">+</button> <button style="background:#ff4444;border:0;color:#fff;padding:4px 8px;border-radius:8px;cursor:pointer" onclick="removeItem(${item.id})">حذف</button></div></div></div>`;
+ });
+ document.getElementById('cartItems').innerHTML=html||'<p>السلة فارغة، أضف منتجاً 😊</p>';
+ document.getElementById('cartTotal').textContent="المجموع: "+total+" درهم";
+}
+function changeQty(id,d){let f=cart.find(x=>x.id===id); if(!f)return; f.qty+=d; if(f.qty<=0)cart=cart.filter(x=>x.id!==id); localStorage.setItem('gt_cart',JSON.stringify(cart)); updateCartUI();}
+function removeItem(id){cart=cart.filter(x=>x.id!==id); localStorage.setItem('gt_cart',JSON.stringify(cart)); updateCartUI();}
+function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+function orderWhatsApp(){
+ if(cart.length===0){alert("السلة فارغة");return;}
+ let name=document.getElementById('custName').value||"زبونة";
+ let city=document.getElementById('custCity').value||"-";
+ let addr=document.getElementById('custAddr').value||"-";
+ let msg="🌟 طلب جديد من "+settings.name+" 🌟%0A%0A";
+ msg+="👤 الاسم: "+name+"%0A🏙️ المدينة: "+city+"%0A📍 العنوان: "+addr+"%0A%0A📦 المنتجات:%0A";
+ let total=0;
+ cart.forEach(i=>{let p=products.find(x=>x.id===i.id); total+=p.price*i.qty; msg+=`• ${p.name} - ${i.qty} × ${p.price} = ${p.price*i.qty} درهم%0A`;});
+ msg+=`%0A💰 المجموع: ${total} درهم`;
+ window.open(`https://wa.me/${settings.wa}?text=${msg}`,'_blank');
+}
+function openAdmin(){document.getElementById('loginModal').classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function checkAdmin(){
+ if(document.getElementById('adminPassInput').value===settings.pass){
+  closeModal('loginModal'); openAdminPanel();
+ } else alert("كلمة السر غير صحيحة ❌");
+}
+function openAdminPanel(){
+ document.getElementById('setName').value=settings.name;
+ document.getElementById('setHero').value=settings.hero;
+ document.getElementById('setDesc').value=settings.desc;
+ document.getElementById('setGold').value=settings.gold;
+ document.getElementById('setBg').value=settings.bg;
+ document.getElementById('setWa').value=settings.wa;
+ document.getElementById('adminList').innerHTML=products.map(p=>`<div class="adminRow"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><div class="small">${p.cat} - ${p.price} درهم</div></div><button class="btn2" onclick="editProduct(${p.id})">تعديل</button><button style="background:#ff4444;border:0;color:#fff;padding:8px 10px;border-radius:8px;cursor:pointer" onclick="deleteProduct(${p.id})">حذف</button></div>`).join('');
+ document.getElementById('adminModal').classList.add('show');
+}
+function saveSettings(){
+ settings.name=document.getElementById('setName').value||settings.name;
+ settings.hero=document.getElementById('setHero').value||settings.hero;
+ settings.desc=document.getElementById('setDesc').value||settings.desc;
+ settings.gold=document.getElementById('setGold').value;
+ settings.bg=document.getElementById('setBg').value;
+ settings.wa=document.getElementById('setWa').value||settings.wa;
+ let np=document.getElementById('setPass').value; if(np)settings.pass=np;
+ localStorage.setItem('gt_settings',JSON.stringify(settings));
+ applySettings(); alert("تم الحفظ بنجاح ✅"); closeModal('adminModal');
+}
+function addProduct(){
+ let name=document.getElementById('newName').value; if(!name){alert("اكتب اسم المنتج");return;}
+ let p={id:Date.now(),name,cat:document.getElementById('newCat').value,price:+document.getElementById('newPrice').value,old:+document.getElementById('newOld').value||+document.getElementById('newPrice').value,img:document.getElementById('newImg').value||"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600"};
+ products.push(p); localStorage.setItem('gt_products',JSON.stringify(products)); render(); openAdminPanel(); alert("تمت إضافة المنتج ✅");
+}
+function deleteProduct(id){if(confirm("هل أنت متأكد من الحذف؟")){products=products.filter(p=>p.id!==id); localStorage.setItem('gt_products',JSON.stringify(products)); render(); openAdminPanel();}}
+function editProduct(id){
+ let p=products.find(x=>x.id===id);
+ let n=prompt("اسم جديد:",p.name); if(n)p.name=n;
+ let pr=prompt("سعر جديد:",p.price); if(pr)p.price=+pr;
+ let im=prompt("رابط صورة جديد:",p.img); if(im)p.img=im;
+ localStorage.setItem('gt_products',JSON.stringify(products)); render(); openAdminPanel();
+}
+applySettings(); render();
+</script>
+</body>
+                           </html>
